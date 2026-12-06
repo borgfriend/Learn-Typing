@@ -18,11 +18,11 @@ export const ExerciseChar: React.FC<IExerciseChar> = ({ data, isCurrent }) => {
   let className = "font-mono";
 
   if (isCurrent) {
-    className += " bg-yellow-400 animate-blink";
+    className += " bg-yellow-400 text-black animate-pulse";
   } else if (data.color === "ok") {
-    className += " bg-green-400";
+    className += " bg-green-500 text-black font-bold";
   } else if (data.color === "error") {
-    className += " bg-red-500";
+    className += " bg-red-500 text-white font-bold";
   }
 
   return <span className={className}>{displayChar}</span>;

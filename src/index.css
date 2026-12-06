@@ -1,15 +1,25 @@
+/* DOS-Era Monospace Font Import */
+@import url("https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    color-scheme: light dark;
+    color-scheme: dark;
     font-synthesis: none;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     -webkit-text-size-adjust: 100%;
+
+    /* DOS Terminal Colors */
+    --dos-black: #000000;
+    --dos-fg: #e0e0e0;
+    --dos-fg-bright: #ffffff;
+    --dos-fg-dim: #808080;
+    --dos-border: #404040;
   }
 
   a {
@@ -17,15 +27,121 @@
   }
 
   h1 {
-    @apply text-5xl leading-tight;
+    @apply text-5xl leading-tight font-mono;
   }
 
   body {
-    @apply m-0 flex place-items-center min-h-screen bg-gray-900 text-gray-100;
+    @apply m-0 flex flex-col min-h-screen bg-black text-gray-200;
+    font-family: "Courier Prime", "IBM Plex Mono", "Courier New", monospace;
+    letter-spacing: 0.05em;
   }
 }
 
 @layer components {
+  /* DOS Terminal Cards */
+  .terminal-card {
+    @apply border border-gray-600 bg-black text-gray-200 p-4 font-mono;
+  }
+
+  .terminal-card-active {
+    @apply border-white bg-white text-black;
+  }
+
+  .terminal-card-completed {
+    @apply border-white text-white font-bold;
+  }
+
+  /* Lesson Card Grid */
+  .lesson-grid {
+    @apply grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-4 p-6 w-full;
+  }
+
+  .lesson-card {
+    @apply terminal-card cursor-pointer transition-all duration-200;
+  }
+
+  .lesson-card:hover {
+    @apply border-gray-400;
+  }
+
+  .lesson-card:focus {
+    @apply terminal-card-active outline-none;
+  }
+
+  .lesson-card.completed {
+    @apply terminal-card-completed;
+  }
+
+  .lesson-card-title {
+    @apply font-bold text-sm uppercase mb-2;
+  }
+
+  .lesson-card-description {
+    @apply text-xs leading-relaxed mb-2 text-gray-300;
+  }
+
+  .lesson-card-status {
+    @apply text-xs font-bold text-green-400 mb-2;
+  }
+
+  .lesson-card-time {
+    @apply text-xs text-gray-400;
+  }
+
+  .lesson-card-hint {
+    @apply text-xs text-gray-500 mt-2 opacity-50 transition-opacity;
+  }
+
+  /* Exercise Container */
+  .exercise-container {
+    @apply terminal-card m-6 max-w-2xl mx-auto;
+  }
+
+  .exercise-status-bar {
+    @apply flex justify-between text-xs border-b border-gray-600 pb-2 mb-4;
+  }
+
+  .exercise-text-area {
+    @apply font-mono text-sm leading-relaxed mb-4 p-2 bg-black border border-gray-700 min-h-32;
+  }
+
+  .exercise-char {
+    @apply inline;
+  }
+
+  .exercise-char.current {
+    animation: pulse 0.6s ease-in-out infinite;
+  }
+
+  .exercise-char.error {
+    animation: flashError 0.2s ease-out;
+  }
+
+  .exercise-hint {
+    @apply text-xs text-gray-500 opacity-50;
+  }
+
+  /* Result Card */
+  .result-card {
+    @apply terminal-card m-6 max-w-md mx-auto text-center;
+  }
+
+  .result-title {
+    @apply font-bold text-sm uppercase mb-2;
+  }
+
+  .result-separator {
+    @apply border-b border-gray-600 my-2;
+  }
+
+  .result-field {
+    @apply text-xs text-left mb-1 font-mono;
+  }
+
+  .result-prompt {
+    @apply text-xs mt-4 opacity-70;
+  }
+
   button {
     @apply rounded-lg border border-transparent px-5 py-2 text-base font-medium cursor-pointer transition-colors bg-gray-800 hover:border-blue-500;
   }
@@ -34,6 +150,43 @@
   button:focus-visible {
     @apply outline-4 outline-blue-400;
   }
+}
+
+/* Animations */
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes flashError {
+  0% {
+    background-color: white;
+    color: black;
+  }
+  100% {
+    background-color: transparent;
+    color: inherit;
+  }
+}
+
+@keyframes blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.cursor-blink {
+  animation: blink 1s linear infinite;
 }
 
 @media (prefers-color-scheme: light) {

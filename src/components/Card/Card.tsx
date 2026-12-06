@@ -5,5 +5,5 @@ interface CardProps {
 }
 
 export const Card: React.FC<CardProps> = ({ children }) => (
-  <div className="p-6 m-4 bg-gray-800 rounded-sm shadow-lg">{children}</div>
+  <div className="terminal-card">{children}</div>
 );

@@ -14,5 +14,5 @@ export const Overview: React.FC = () => {
     <LessonCard key={singleLesson.id} lessonData={singleLesson} />
   ));
 
-  return <div>{lessonCardComponents}</div>;
+  return <div className="lesson-grid">{lessonCardComponents}</div>;
 };
