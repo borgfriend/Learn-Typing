@@ -1,39 +1,30 @@
 import type React from "react";
-import styled from "styled-components";
 
 type colors = "default" | "primary";
 
-const StyledButton = styled.button`
-  background: red;
-  color: white;
-  padding: 0.5rem 0.75rem;
-  font-weight: bold;
-  cursor: pointer;
-`;
-
-const PrimaryButton = styled(StyledButton)`
-  background: blue;
-`;
-
 interface IButtonProps {
-	onClick?: () => void;
-	color?: colors;
-	children?: React.ReactNode;
+  onClick?: () => void;
+  color?: colors;
+  children?: React.ReactNode;
 }
+
+const buttonStyles = {
+  default: "bg-red-600 hover:bg-red-700",
+  primary: "bg-blue-600 hover:bg-blue-700",
+};
+
 /**
  * A Button Component
- * A button executes
- * @param props
+ * A button executes an action when clicked
  */
-export const Button: React.FC<IButtonProps> = ({
-	onClick,
-	children,
-	color = "default",
-}) => {
-	const buttonTypes = {
-		default: StyledButton,
-		primary: PrimaryButton,
-	};
-	const DisplayButton = buttonTypes[color];
-	return <DisplayButton onClick={onClick}>{children}</DisplayButton>;
+export const Button: React.FC<IButtonProps> = ({ onClick, children, color = "default" }) => {
+  const styles = buttonStyles[color];
+  return (
+    <button
+      onClick={onClick}
+      className={`px-3 py-2 font-bold text-white cursor-pointer transition-colors ${styles}`}
+    >
+      {children}
+    </button>
+  );
 };
