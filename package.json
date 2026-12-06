@@ -1,43 +1,38 @@
 {
-	"name": "learn-typing",
-	"private": true,
-	"version": "0.0.0",
-	"type": "module",
-	"scripts": {
-		"dev": "vite",
-		"build": "tsc && vite build",
-		"preview": "vite preview",
-		"test": "vitest"
-	},
-	"dependencies": {
-		"react": "^19.2.7",
-		"react-dom": "^19.2.7",
-		"react-router": "^7.17.0",
-		"react-router-dom": "^7.17.0",
-		"styled-components": "^6.4.2",
-		"typeface-roboto": "^1.1.13"
-	},
-	"devDependencies": {
-		"@biomejs/biome": "2.4.16",
-		"@testing-library/jest-dom": "^6.9.1",
-		"@testing-library/react": "^16.3.2",
-		"@testing-library/user-event": "^14.6.1",
-		"@types/react": "^19.2.16",
-		"@types/react-dom": "^19.2.3",
-		"@types/styled-components": "^5.1.36",
-		"@vitejs/plugin-react": "^6.0.2",
-		"typescript": "^6.0.3",
-		"vite": "^8.0.16",
-		"vitest": "^4.1.8"
-	},
-	"engines": {
-		"pnpm": ">=6.0.0"
-	},
-	"engineStrict": true,
-	"packageManager": "pnpm@11.5.1",
-	"pnpm": {
-		"onlyBuiltDependencies": [
-			"esbuild"
-		]
-	}
+  "name": "learn-typing",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vp dev",
+    "build": "tsc && vp build",
+    "preview": "vp preview",
+    "test": "vp test",
+    "prepare": "vp config"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
+    "styled-components": "^6.7.0",
+    "typeface-roboto": "^1.1.13"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.14",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/styled-components": "^5.1.36",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "catalog:",
+    "vite-plus": "catalog:",
+    "vitest": "catalog:"
+  },
+  "engines": {
+    "pnpm": ">=6.0.0"
+  },
+  "engineStrict": true,
+  "packageManager": "pnpm@12.26.0"
 }
